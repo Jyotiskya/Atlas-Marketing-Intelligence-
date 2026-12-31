@@ -187,7 +187,7 @@ pytest
 
 A 15-minute video walkthrough covering the full project — feature demo, n8n webhook setup, end-to-end email delivery, and code walkthrough — is available here:
 
-> **[https://drive.google.com/file/d/1xPREinhmhG0dT92Sfg7rDDqMLf2lbBRF/view?usp=sharing]** *(goom link)*
+> **[https://drive.google.com/file/d/1xPREinhmhG0dT92Sfg7rDDqMLf2lbBRF/view?usp=sharing]** *(zoom link)*
 
 ## Sample Data
 
