@@ -1,0 +1,98 @@
+{
+  "name": "Send Marketing Report",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "send-report",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "4e2c564a-bd59-4b2c-9ab2-ea6a543837f0",
+      "name": "Webhook",
+      "webhookId": "16993cb9-75cb-4a15-ba24-29b47cca1563"
+    },
+    {
+      "parameters": {
+        "sendTo": "{{ $json.recipient }}",
+        "subject": "{{ $json.report_title }}",
+        "message": "{{$json.html_report}}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.3,
+      "position": [
+        224,
+        0
+      ],
+      "id": "38d1c2d1-c9df-44a5-aac3-33ad646c1496",
+      "name": "Send a message",
+      "webhookId": "c9101245-13a5-4771-b4a4-ad2b92333571",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "XwgD9sZwtKZ7Sc28",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\n  \"success\": true,\n  \"message\": \"Report sent to email{{$json.recipient}}\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.5,
+      "position": [
+        448,
+        0
+      ],
+      "id": "a97225c6-153e-4539-a54b-fe45dcada7f6",
+      "name": "Respond to Webhook"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6dad79f7-c615-40ab-84a0-ba15530d1230",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "462f4517fac221f941661a22659a66c6660c8c93b28e240d819b9910fe807662"
+  },
+  "nodeGroups": [],
+  "id": "hqd9NXe90QnsdZnT",
+  "tags": []
+}

@@ -1,0 +1,11 @@
+pandas
+openpyxl
+python-dotenv
+langchain-core
+gradio
+pdfplumber
+faiss-cpu
+sentence-transformers
+scikit-learn
+openai
+pytest
